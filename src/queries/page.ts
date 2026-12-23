@@ -5,7 +5,7 @@ import {
 	useQuery,
 	useQueryClient,
 } from "@tanstack/react-query";
-import { RecordId, surql } from "surrealdb";
+import { RecordId, Table, surql } from "surrealdb";
 import { useSurrealClient } from "~/components/Providers/surreal";
 import type { Entries } from "~/utils/types";
 
@@ -103,14 +103,11 @@ export function useCreatePage() {
 	>({
 		mutationKey: ["page", "create"],
 		mutationFn: async (payload) => {
-			const [page] = await db.create<Page, Pick<Page, "title" | "content">>(
-				"page",
-				{
-					title: "",
-					content: [],
-					...payload,
-				},
-			);
+			const [page] = await db.create<Page>(new Table("page")).content({
+				title: "",
+				content: [],
+				...payload,
+			});
 
 			if (page) {
 				updatePageInCache(qc, page);
