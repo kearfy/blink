@@ -7,7 +7,7 @@ export default surql`
     DEFINE FIELD parent ON page TYPE option<record<page>>
         REFERENCE ON DELETE CASCADE;
 
-    DEFINE FIELD content ON page FLEXIBLE TYPE array<object>;
+    DEFINE FIELD content ON page TYPE array<object> FLEXIBLE;
     DEFINE FIELD created ON page VALUE time::now() READONLY;
     DEFINE FIELD updated ON page VALUE time::now();
 

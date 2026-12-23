@@ -6,7 +6,7 @@
 
 # Blink - Instant editing
 
-Blink is a working browser-based note taking application built using SurrealDB for demonstration purposes. This project highlights the integration of SurrealDB in a larger projects, combining the power of IndexDB, TanStack Query, and SurrealDB.
+Blink is a working browser-based note taking application built using SurrealDB for demonstration purposes. This project highlights the integration of SurrealDB in a larger projects, combining the power of TanStack Query and SurrealDB.
 
 Explore Blink at https://blink-surrealdb.netlify.app/
 
@@ -14,9 +14,8 @@ Explore Blink at https://blink-surrealdb.netlify.app/
 
 - **React**: Frontend framework
 - **Mantine**: UI Framework
-- **IndexDB**: Browser based storage
 - **TanStack Query**: Making it easy to execute async requests
-- **SurrealDB**: The most powerful multi-modal database
+- **SurrealDB**: The most powerful multi-modal database, running in a web worker and storing data in the browser's Origin Private File System
 
 ---
 

@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { type PreparedQuery, RecordId } from "surrealdb";
+import { type BoundQuery, RecordId } from "surrealdb";
 import { useSurrealClient } from "~/components/Providers/surreal";
 import * as migrations from "./migrations";
 
@@ -14,6 +14,8 @@ export function useMigrate() {
 		mutationKey: ["migrations"],
 		mutationFn: async () => {
 			const pointer = new RecordId("migration", "current");
+			// Selecting from a table that does not exist is an error
+			await db.query("DEFINE TABLE IF NOT EXISTS migration");
 			const res = await db.select<MigrationCurrentEntry>(pointer);
 			const current = res?.version ?? 0;
 			const todo = Object.entries(migrations)
@@ -21,7 +23,7 @@ export function useMigrate() {
 					([key, migration]) =>
 						[Number.parseInt(key.slice(3)), migration] as const satisfies [
 							number,
-							PreparedQuery,
+							BoundQuery,
 						],
 				)
 				.filter(([v]) => v > current);
@@ -30,7 +32,7 @@ export function useMigrate() {
 				console.info(`[SCHEMA] Migrating to version ${version}`);
 				await db.query(migration);
 				console.info("[SCHEMA] Applied migration");
-				await db.upsert(pointer, { version });
+				await db.upsert(pointer).content({ version });
 				console.info("[SCHEMA] Updated pointer");
 			}
 

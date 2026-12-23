@@ -1,12 +1,16 @@
-import { surrealdbWasmEngines } from "@surrealdb/wasm";
+import { createWasmWorkerEngines } from "@surrealdb/wasm";
+import WorkerAgent from "@surrealdb/wasm/worker?worker";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import Surreal from "surrealdb";
+import { Surreal } from "surrealdb";
 import { SurrealProvider } from "./surreal";
 
 const queryClient = new QueryClient();
 const surrealClient = new Surreal({
-	engines: surrealdbWasmEngines(),
+	engines: createWasmWorkerEngines({
+		createWorker: () => new WorkerAgent(),
+	}),
+	codecOptions: { useNativeDates: true },
 });
 
 import { MantineProvider } from "@mantine/core";
@@ -18,7 +22,9 @@ export function Providers({ children }: { children: ReactNode }) {
 		<QueryClientProvider client={queryClient}>
 			<SurrealProvider
 				client={surrealClient}
-				endpoint="indxdb://blink"
+				// The engine stores this with SurrealKV in the browser's Origin
+				// Private File System, which only one tab at a time can open
+				endpoint="indxdb://blink-v4"
 				params={{
 					namespace: "blink",
 					database: "blink",
